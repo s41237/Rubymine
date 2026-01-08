@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>System uczelnia</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+</head>
+
+<body>
+<header class="navbar">
+  <div class="container navbar-inner">
+    <div class="navbar-brand">System uczelnia</div>
+    <nav class="navbar-links">
+      <%= link_to "Studenci", students_path %>
+      <%= link_to "Zajęcia", courses_path %>
+      <%= link_to "Zajęcia studentów", enrollments_path %>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <% if notice %>
+    <p class="flash notice"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p class="flash alert"><%= alert %></p>
+  <% end %>
+
+  <%= yield %>
+</main>
+</body>
+</html>

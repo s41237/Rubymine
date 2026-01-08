@@ -1,0 +1,44 @@
+<div class="card">
+  <div class="card-header">
+    <h1>Zajęcia studentów</h1>
+    <%= link_to "Dodaj zajęcia studentowi", new_enrollment_path, class: "btn btn-primary" %>
+  </div>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Student</th>
+      <th>Zajęcia</th>
+      <th></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <% @enrollments.each do |enrollment| %>
+      <tr>
+        <td>
+          <% if enrollment.student %>
+            <%= link_to "#{enrollment.student.index_number} - #{enrollment.student.first_name} #{enrollment.student.last_name}", enrollment.student %>
+          <% else %>
+            (brak studenta)
+          <% end %>
+        </td>
+        <td>
+          <% if enrollment.course %>
+            <%= link_to enrollment.course.name, enrollment.course %>
+          <% else %>
+            (brak zajęć)
+          <% end %>
+        </td>
+        <td class="table-actions">
+          <%= link_to "Pokaż", enrollment, class: "btn btn-small" %>
+          <%= link_to "Edytuj", edit_enrollment_path(enrollment), class: "btn btn-small" %>
+          <%= link_to "Usuń", enrollment,
+                      data: { turbo_method: :delete, confirm: "Na pewno usunąć to przypisanie?" },
+                      class: "btn btn-small btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

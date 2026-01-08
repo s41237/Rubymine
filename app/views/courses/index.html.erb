@@ -1,0 +1,32 @@
+<div class="card">
+  <div class="card-header">
+    <h1>Zajęcia</h1>
+    <%= link_to "Dodaj zajęcia", new_course_path, class: "btn btn-primary" %>
+  </div>
+
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Nazwa</th>
+      <th>Opis</th>
+      <th></th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <% @courses.each do |course| %>
+      <tr>
+        <td><%= course.name %></td>
+        <td><%= course.description %></td>
+        <td class="table-actions">
+          <%= link_to "Pokaż", course, class: "btn btn-small" %>
+          <%= link_to "Edytuj", edit_course_path(course), class: "btn btn-small" %>
+          <%= link_to "Usuń", course,
+                      data: { turbo_method: :delete, confirm: "Na pewno usunąć zajęcia?" },
+                      class: "btn btn-small btn-danger" %>
+        </td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+</div>

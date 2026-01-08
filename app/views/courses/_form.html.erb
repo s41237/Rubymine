@@ -1,0 +1,28 @@
+<%= form_with(model: course, local: true) do |form| %>
+  <% if course.errors.any? %>
+    <div id="error_explanation" class="card error-card">
+      <h2><%= pluralize(course.errors.count, "błąd") %> uniemożliwił zapisanie zajęć:</h2>
+      <ul>
+        <% course.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="form-group">
+      <%= form.label :name, "Nazwa zajęć" %>
+      <%= form.text_field :name %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :description, "Opis" %>
+      <%= form.text_area :description %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Zapisz zajęcia", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,32 @@
+<div class="card">
+  <h1><%= @course.name %></h1>
+
+  <p>
+    <strong>Opis:</strong>
+    <%= @course.description %>
+  </p>
+</div>
+
+<div class="card">
+  <h2>Studenci zapisani na te zajęcia</h2>
+
+  <% if @course.students.any? %>
+    <ul>
+      <% @course.students.each do |student| %>
+        <li>
+          <%= link_to "#{student.index_number} - #{student.first_name} #{student.last_name}", student %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Brak studentów zapisanych na te zajęcia.</p>
+  <% end %>
+</div>
+
+<div class="actions">
+  <%= link_to "Edytuj zajęcia", edit_course_path(@course), class: "btn" %>
+  <%= link_to "Wróć do listy", courses_path, class: "btn" %>
+  <%= link_to "Usuń zajęcia", @course,
+              data: { turbo_method: :delete, confirm: "Na pewno usunąć zajęcia?" },
+              class: "btn btn-danger" %>
+</div>

@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  student: one
+  phone: MyString
+  address: MyString
+
+two:
+  student: two
+  phone: MyString
+  address: MyString

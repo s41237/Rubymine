@@ -1,0 +1,51 @@
+<div class="card">
+  <h1>Student</h1>
+
+  <p>
+    <strong>Imię:</strong>
+    <%= @student.first_name %>
+  </p>
+
+  <p>
+    <strong>Nazwisko:</strong>
+    <%= @student.last_name %>
+  </p>
+
+  <p>
+    <strong>Numer indeksu:</strong>
+    <%= @student.index_number %>
+  </p>
+
+  <p>
+    <strong>Telefon:</strong>
+    <%= @student.phone.presence || "-" %>
+  </p>
+
+  <p>
+    <strong>Adres:</strong>
+    <%= @student.address.presence || "-" %>
+  </p>
+</div>
+
+<div class="card">
+  <h2>Zajęcia tego studenta</h2>
+
+  <% if @student.courses.any? %>
+    <ul>
+      <% @student.courses.each do |course| %>
+        <li><%= link_to course.name, course %></li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Student nie jest zapisany na żadne zajęcia.</p>
+  <% end %>
+</div>
+
+<div class="actions">
+  <%= link_to "Edytuj studenta", edit_student_path(@student), class: "btn" %>
+  <%= link_to "Wróć do listy studentów", students_path, class: "btn" %>
+  <%= button_to "Usuń studenta", @student,
+                method: :delete,
+                data: { confirm: "Na pewno usunąć studenta?" },
+                class: "btn btn-danger" %>
+</div>

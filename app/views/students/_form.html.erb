@@ -1,0 +1,53 @@
+<%= form_with(model: student, local: true) do |form| %>
+  <% if student.errors.any? %>
+    <div id="error_explanation" class="card error-card">
+      <h2><%= pluralize(student.errors.count, "błąd") %> uniemożliwił zapisanie studenta:</h2>
+      <ul>
+        <% student.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="form-group">
+      <%= form.label :first_name, "Imię" %>
+      <%= form.text_field :first_name %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :last_name, "Nazwisko" %>
+      <%= form.text_field :last_name %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :index_number, "Numer indeksu" %>
+      <%= form.text_field :index_number %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :phone, "Telefon" %>
+      <%= form.text_field :phone %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :address, "Adres" %>
+      <%= form.text_field :address %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :course_ids, "Zajęcia (wiele‑do‑wielu)" %><br>
+      <%= form.collection_check_boxes :course_ids, Course.all, :id, :name do |b| %>
+        <div class="checkbox-item">
+          <%= b.check_box %>
+          <%= b.text %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Zapisz studenta", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

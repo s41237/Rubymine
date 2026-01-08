@@ -1,0 +1,28 @@
+<%= form_with(model: enrollment, local: true) do |form| %>
+  <% if enrollment.errors.any? %>
+    <div id="error_explanation" class="card error-card">
+      <h2><%= pluralize(enrollment.errors.count, "błąd") %> uniemożliwił zapisanie przypisania zajęć:</h2>
+      <ul>
+        <% enrollment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="card">
+    <div class="form-group">
+      <%= form.label :student_id, "Student" %>
+      <%= form.collection_select :student_id, Student.all, :id, :index_number, prompt: "Wybierz studenta" %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :course_id, "Zajęcia" %>
+      <%= form.collection_select :course_id, Course.all, :id, :name, prompt: "Wybierz zajęcia" %>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Zapisz", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,30 @@
+<div class="card">
+  <h1>Zapis studenta na zajęcia</h1>
+
+  <p>
+    <strong>Student:</strong>
+    <% if @enrollment.student %>
+      <%= link_to "#{@enrollment.student.index_number} - #{@enrollment.student.first_name} #{@enrollment.student.last_name}",
+                  @enrollment.student %>
+    <% else %>
+      (brak studenta)
+    <% end %>
+  </p>
+
+  <p>
+    <strong>Zajęcia:</strong>
+    <% if @enrollment.course %>
+      <%= link_to @enrollment.course.name, @enrollment.course %>
+    <% else %>
+      (brak zajęć)
+    <% end %>
+  </p>
+</div>
+
+<div class="actions">
+  <%= link_to "Edytuj", edit_enrollment_path(@enrollment), class: "btn" %>
+  <%= link_to "Wróć do listy", enrollments_path, class: "btn" %>
+  <%= link_to "Usuń", @enrollment,
+              data: { turbo_method: :delete, confirm: "Na pewno usunąć to przypisanie?" },
+              class: "btn btn-danger" %>
+</div>
